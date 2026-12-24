@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hi-H2H · Human Motion Mid-Training for Data-Efficient Humanoid Learning</title>
+  <meta name="description" content="Hi-H2H (Humanoid Intelligence — Human to Humanoid) uses task-specific human motion to train humanoid policies with less real-robot data.">
+  <link rel="preload" as="image" href="assets/media/t3_1.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="authors.js" defer></script>
+  <script src="demos.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8c0-1.2 1-1.7 2-1.1l12 7.1c1 .6 1 1.8 0 2.4L8 20.3c-1 .6-2 .1-2-1.1z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<a href="#overview" class="skip">Skip to overview</a>
+<header class="hero" id="top">
+  <div class="scenes" aria-hidden="true"><img fetchpriority="high" class="scene active" width="1680" height="945" src="assets/media/t3_1.png" alt=""></div>
+  <div class="shade"></div>
+  <div class="nav wrap">
+    <a href="#top" class="wordmark" aria-label="Humanoid Intelligence home">Humanoid Intelligence</a>
+    <nav id="menu" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#demos">Demos</a>
+      <a href="#relevance">Data relevance</a>
+      <a href="#capture">Capture</a>
+      <a href="#method">Mid-training</a>
+      <a href="#results">Results</a>
+    </nav>
+    <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Open navigation"><i></i><i></i></button>
+  </div>
+  <div class="hero-copy wrap">
+    <p class="eyebrow" id="eyebrow">Human to Humanoid</p>
+    <h1>Hi-H2H</h1>
+    <p class="subtitle">Human Motion Mid-Training for<br> Data-Efficient Humanoid Learning</p>
+    <div class="actions">
+      <a class="pill light" target="_blank" rel="noopener" href="assets/docs/Hi-H2H%20-%20Human%20Motion%20Mid-Training%20for%20Data-Efficient%20Humanoid%20Learning.pdf" type="application/pdf">Read paper <svg><use href="#ne"/></svg></a>
+      <a class="pill glass" href="#demos"><svg><use href="#play"/></svg>Watch demo</a>
+    </div>
+  </div>
+  <div class="scene-controls wrap" role="group" aria-label="Project photographs" aria-roledescription="carousel">
+    <div class="counter"><span id="scene-num">01</span><span class="track"><i></i></span><span>05</span></div>
+    <span class="scene-title" aria-live="off">Leaving the table</span>
+    <div class="arrows">
+      <button class="circle" aria-label="Previous photograph" data-scene="-1"><svg class="prev"><use href="#next"/></svg></button>
+      <button class="circle" aria-label="Next photograph" data-scene="1"><svg><use href="#next"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <!-- 署名内容只需在 authors.js 中编辑 -->
+  <section id="credits" class="wrap" aria-label="Authors and affiliations" hidden>
+    <div id="names"></div><div id="affiliations"></div><p id="roles"></p>
+  </section>
+  <section class="wrap section" id="overview">
+    <div class="intro overview-title">
+      <h2><span class="chapter">Overview</span>Whole-body control with less robot data</h2>
+      <p class="body-copy">Whole-body teleoperation is costly and difficult to scale, especially for tasks that combine locomotion and manipulation. <strong>Hi-H2H</strong> introduces a mid-training stage in which a pretrained policy learns from human motion mapped into the robot’s action space. We evaluate this approach on a real humanoid performing five everyday office tasks.</p>
+    </div>
+    <figure class="paper-figure" id="framework">
+      <button class="open-figure" aria-label="Enlarge the Hi-H2H framework" aria-haspopup="dialog">
+        <img loading="lazy" width="3200" height="1989" src="assets/figures/method.webp" alt="The Hi-H2H training pipeline, wearable capture equipment, head-anchored Ego-IK and the humanoid control loop">
+      </button>
+    </figure>
+  </section>
+  <section class="wrap" id="demos" aria-labelledby="demos-title" aria-roledescription="carousel" tabindex="-1">
+    <div class="demo-heading">
+      <h2 id="demos-title">Real-world demonstrations</h2>
+      <div id="demo-status" aria-live="polite" aria-atomic="true">
+        <span id="demo-count" aria-hidden="true" hidden><b></b><i></i><span></span></span>
+        <span id="demo-current"></span>
+      </div>
+    </div>
+    <div class="demo-carousel">
+      <div id="demo-stage">
+        <article class="demo-card" data-position="center">
+          <div class="demo-media">
+            <img class="demo-poster" src="assets/media/video-still.webp" loading="lazy" alt="">
+            <div class="player">
+              <video id="demo-player" preload="none" poster="assets/media/video-still.webp" aria-label="Office demo" playsinline controls>
+                <source src="assets/media/demo.mp4" type="video/mp4">
+                <source src="assets/media/demo.webm" type="video/webm">
+                <a href="assets/media/demo.mp4">Open the demonstration</a>
+              </video>
+              <button type="button" class="film" hidden aria-label="Play office demo">
+                <span class="film-play"><svg><use href="#play"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <div class="demo-meta">
+            <span class="demo-title" id="demo-label">Office demo</span>
+            <span class="demo-time">02:10</span>
+          </div>
+          <button type="button" class="demo-pick" aria-controls="demo-player" hidden></button>
+        </article>
+      </div>
+      <div id="demo-options" role="group" aria-label="Choose a demonstration" hidden>
+        <button type="button" class="circle" id="demo-prev" aria-controls="demo-player" aria-label="Previous demonstration" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="circle" id="demo-next" aria-controls="demo-player" aria-label="Next demonstration" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="small" id="demo-error" role="status" hidden>
+      Playback failed. <button type="button" class="source" id="demo-retry">Try again</button> or <a class="source" href="assets/media/demo.mp4" download>download the video</a>.
+    </p>
+  </section>
+  <section id="relevance" class="band section contribution">
+    <div class="wrap">
+      <div class="intro">
+        <h2><span class="chapter"><span>01</span> Data relevance</span>How visual context and motion shape transfer</h2>
+        <p class="body-copy">We grouped demonstrations from EgoSuite and Xperience by how closely each scene resembled the robot’s workspace and how well the person’s movements matched the task. Real-world success reached 22% when only the motion matched, 28% when only the scene matched and <strong>60% when both matched</strong>.</p>
+      </div>
+      <figure class="evidence">
+        <div class="frame-head">
+          <h3>Visual and motion similarity</h3>
+          <div class="switch" role="group" aria-label="Data relevance evaluation setting" id="relevance-mode">
+            <button aria-pressed="true">Real world</button><button aria-pressed="false">Simulation</button>
+          </div>
+        </div>
+        <table class="relevance-grid" aria-label="Mean task success by similarity to the robot demonstrations" aria-describedby="relevance-note">
+          <thead><tr><td></td><th scope="col">Similar scene</th><th scope="col">Different scene</th></tr></thead>
+          <tbody>
+          <tr>
+            <th scope="row">Similar motion</th>
+            <td>
+              <div class="relevance-example"><span>Carry water to a table</span><strong>60%</strong></div>
+              <div class="clip" role="img" aria-label="Carry water to a table, three selected frames"><img src="assets/relevance/g3_eg_1.jpg" alt="" loading="lazy"><img src="assets/relevance/g3_eg_2.jpg" alt="" loading="lazy"><img src="assets/relevance/g3_eg_3.jpg" alt="" loading="lazy"></div>
+            </td>
+            <td>
+              <div class="relevance-example"><span>Move a crate</span><strong>22%</strong></div>
+              <div class="clip" role="img" aria-label="Move a crate, three selected frames"><img src="assets/relevance/g4_eg_1.jpg" alt="" loading="lazy"><img src="assets/relevance/g4_eg_2.jpg" alt="" loading="lazy"><img src="assets/relevance/g4_eg_3.jpg" alt="" loading="lazy"></div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Different motion</th>
+            <td>
+              <div class="relevance-example"><span>Open a wardrobe</span><strong>28%</strong></div>
+              <div class="clip" role="img" aria-label="Open a wardrobe, three selected frames"><img src="assets/relevance/g5_eg_1.jpg" alt="" loading="lazy"><img src="assets/relevance/g5_eg_2.jpg" alt="" loading="lazy"><img src="assets/relevance/g5_eg_3.jpg" alt="" loading="lazy"></div>
+            </td>
+            <td>
+              <div class="relevance-example"><span>Hang utensils on a shelf</span><strong>0%</strong></div>
+              <div class="clip" role="img" aria-label="Hang utensils on a shelf, three selected frames"><img src="assets/relevance/g6_eg_1.jpg" alt="" loading="lazy"><img src="assets/relevance/g6_eg_2.jpg" alt="" loading="lazy"><img src="assets/relevance/g6_eg_3.jpg" alt="" loading="lazy"></div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+        <figcaption id="relevance-note">The external groups range from 24.6 to 25.3 hours of video. Each strip shows one EgoSuite example. Scores are mean success rates across five tasks with GR00T N1.7, using 80 minutes of robot data for post-training.</figcaption>
+      </figure>
+      <div class="takeaway">
+        <h3>How does our office dataset compare?</h3>
+        <p class="body-copy">With the same 80 minutes of robot data, GR00T N1.7 achieved <strong>68% real-world success</strong> after mid-training on 24.37 hours of our office demonstrations, compared with 60% on the best-matched external videos. Adding 100 hours of randomly sampled footage to that external set reduced success to 4% at a fixed number of training steps.</p>
+      </div>
+    </div>
+  </section>
+  <section id="capture" class="section contribution">
+    <div class="wrap">
+      <div class="intro">
+        <h2><span class="chapter"><span>02</span> Task-oriented capture</span>A wearable data collection system</h2>
+        <p class="body-copy">Our wearable system synchronizes first-person video with body and finger motion, tracking the hands even when they leave the camera’s field of view. After filtering, we retained <strong>24.8 hours</strong> of office demonstrations across 19,578 subtasks with language instructions.</p>
+      </div>
+      <div class="equipment" role="group" aria-label="Wearable capture equipment">
+        <figure><img loading="lazy" src="assets/capture/headset.webp" alt="PICO 4 Ultra headset"><figcaption><strong>First-person video</strong>PICO 4 Ultra</figcaption></figure>
+        <figure><img loading="lazy" src="assets/capture/suit.webp" alt="Noitom inertial motion capture suit"><figcaption><strong>Whole-body motion</strong>Noitom Perception Neuron Link</figcaption></figure>
+        <figure><img loading="lazy" src="assets/capture/glove.webp" alt="MANUS motion capture glove"><figcaption><strong>Finger motion</strong>MANUS Metagloves Pro</figcaption></figure>
+      </div>
+      <figure class="motion">
+        <div class="frame-head">
+          <h3>Selected keyframes from one demonstration</h3>
+          <div class="switch" role="group" aria-label="Choose a demonstration keyframe" id="phases">
+            <button aria-pressed="false">Approach</button><button aria-pressed="true">Grasp</button><button aria-pressed="false">Release</button>
+          </div>
+        </div>
+        <div id="views">
+          <div><img loading="lazy" src="assets/motion/egocentric_grasp.webp" alt="Gloved hand picking up a bottle"><span>Headset view</span></div>
+          <div><img loading="lazy" src="assets/motion/smplx_grasp.webp" alt="Body bending forward"><span>Human pose</span></div>
+          <div><img loading="lazy" src="assets/motion/skeleton_grasp.webp" alt="Motion capture skeleton"><span>Skeleton</span></div>
+          <div><img loading="lazy" src="assets/motion/wb_ik_robot_grasp.webp" alt="Robot pose reconstructed by Ego-IK"><span>Ego-IK reconstruction</span></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section id="method" class="band section contribution">
+    <div class="wrap">
+      <div class="intro">
+        <h2><span class="chapter"><span>03</span> Robot-aligned mid-training</span>Learning human motion in the robot’s action space</h2>
+        <p class="body-copy">The policy predicts <strong>robot joint angles</strong> during both human motion mid-training and robot post-training. Ego-IK computes these targets by matching wrist and ankle positions relative to the head. This preserves the spatial relationship between what the demonstrator sees and how they move. We map finger motion separately to the robot’s hand controls.</p>
+      </div>
+      <div class="supervision">
+        <div>
+          <h3>Comparing five training targets</h3>
+          <p class="body-copy">From the same recordings, we derived human poses (Full and Sparse), robot joint angles via kinematic retargeting (GMR and Ego-IK) and joint trajectories from a simulated controller (Sim-Track).</p>
+          <p class="body-copy">Robot joint targets led to more accurate predictions than human poses. Compared with robot-only training, Ego-IK reduced the mean absolute angle error across the robot’s 29 body joints by <strong>18.03%</strong> and the position error at its wrists and ankles by <strong>18.59%</strong>.</p>
+        </div>
+        <figure class="errors">
+          <div class="frame-head">
+            <h4>Error reduction</h4>
+            <div class="switch" id="error-mode" role="group" aria-label="Motion error metric">
+              <button aria-pressed="true">Robot Joints</button><button aria-pressed="false">Endpoints</button>
+            </div>
+          </div>
+          <div class="error-bars" aria-live="polite">
+            <div class="bar"><span>Full</span><i style="--n:26.05%"></i><b>5.21%</b></div>
+            <div class="bar"><span>Sparse</span><i style="--n:32.55%"></i><b>6.51%</b></div>
+            <div class="bar"><span>GMR</span><i style="--n:72.25%"></i><b>14.45%</b></div>
+            <div class="bar ours"><span>Ego-IK</span><i style="--n:90.15%"></i><b>18.03%</b></div>
+            <div class="bar"><span>Sim-Track</span><i style="--n:68.05%"></i><b>13.61%</b></div>
+          </div>
+          <figcaption>Reductions are relative to robot-only training. We used six hours of robot data for post-training and one hour of held-out recordings for offline evaluation with GR00T.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="results">
+    <div class="wrap">
+      <div class="intro">
+        <h2><span class="chapter">Results</span>Five <span class="keep">whole-body</span> tasks</h2>
+        <p class="body-copy">We tested GR00T N1.7 and FasterWAM on tasks that combine walking and manipulation. We used the same policy checkpoints in Isaac Lab and on a Tiangong 3.0 humanoid running inference onboard. In both settings, human reviewers judged whether the robot completed the full task.</p>
+      </div>
+      <figure id="results-figure">
+        <div class="frame-head">
+          <div class="score-filter">
+            <button type="button" id="metric" aria-haspopup="listbox" aria-expanded="false" aria-controls="metric-options">
+              <span>Mean task success</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul id="metric-options" role="listbox" tabindex="-1" aria-label="Success rate by task" hidden>
+              <li id="metric-all" role="option" aria-selected="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/></svg>
+                Mean task success
+              </li>
+              <li id="metric-chair" role="option" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="8" rx="2"/><path d="M8 11v3m8-3v3M6 17l-1 4m13-4 1 4"/><rect x="4" y="14" width="16" height="3" rx="1.5"/></svg>
+                Chair relocation
+              </li>
+              <li id="metric-paper" role="option" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5a2 2 0 0 1 2-2h6l5 5v11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2zM13 3v5.5h5.5M9 12h6m-6 4h4"/></svg>
+                Paper disposal
+              </li>
+              <li id="metric-bottle" role="option" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5m-5 0v4c0 2-2 2.6-2 5v7a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-7c0-2.4-2-3-2-5V3m-5 3h5m-7 7h9m-9 4h9"/></svg>
+                Bottle disposal
+              </li>
+              <li id="metric-door" role="option" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M12 12h3"/></svg>
+                Door and remote
+              </li>
+              <li id="metric-board" role="option" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="m8 16-2 5m10-5 2 5M12 16v4m1-7h4"/></svg>
+                Board relocation
+              </li>
+            </ul>
+          </div>
+          <div class="switch" id="results-mode" role="group" aria-label="Evaluation setting"><button aria-pressed="true">Real world</button><button aria-pressed="false">Simulation</button></div>
+        </div>
+        <div id="tasks">
+          <div id="task-list" role="group" aria-label="View results for an individual task">
+            <button type="button" aria-controls="task-detail scores">
+              <img src="assets/tasks/real-t1_3.webp" alt="" width="1280" height="720" loading="lazy">
+              <span>Chair relocation<svg aria-hidden="true"><use href="#next"/></svg></span>
+            </button>
+            <button type="button" aria-controls="task-detail scores">
+              <img src="assets/tasks/real-t2_2.webp" alt="" width="1280" height="720" loading="lazy">
+              <span>Paper disposal<svg aria-hidden="true"><use href="#next"/></svg></span>
+            </button>
+            <button type="button" aria-controls="task-detail scores">
+              <img src="assets/tasks/real-t3_3.webp" alt="" width="1280" height="720" loading="lazy">
+              <span>Bottle disposal<svg aria-hidden="true"><use href="#next"/></svg></span>
+            </button>
+            <button type="button" aria-controls="task-detail scores">
+              <img src="assets/tasks/real-t4_1.webp" alt="" width="1280" height="720" loading="lazy">
+              <span>Door and remote<svg aria-hidden="true"><use href="#next"/></svg></span>
+            </button>
+            <button type="button" aria-controls="task-detail scores">
+              <img src="assets/tasks/real-t5_3.webp" alt="" width="1280" height="720" loading="lazy">
+              <span>Board relocation<svg aria-hidden="true"><use href="#next"/></svg></span>
+            </button>
+          </div>
+          <ol id="task-detail" aria-label="Task stages" hidden></ol>
+          <button type="button" id="all-tasks" hidden><svg class="prev" aria-hidden="true"><use href="#next"/></svg>All tasks</button>
+        </div>
+        <div class="charts" id="scores" aria-live="polite" aria-atomic="true">
+          <div><h4>GR00T N1.7</h4>
+            <div class="bar"><span>Robot only</span><i style="--n:50%"></i><b>50%</b></div>
+            <div class="bar ours"><span>Hi-H2H</span><i style="--n:84%"></i><b>84%</b></div>
+          </div>
+          <div><h4>FasterWAM</h4>
+            <div class="bar"><span>Robot only</span><i style="--n:34%"></i><b>34%</b></div>
+            <div class="bar ours"><span>Hi-H2H</span><i style="--n:76%"></i><b>76%</b></div>
+          </div>
+        </div>
+        <figcaption><span id="trials">10 trials per task, 50 per policy in each environment.</span> Both methods use two hours of robot data. For Hi-H2H, we mid-train each policy on 24.37 hours of human demonstrations.</figcaption>
+      </figure>
+      <div class="takeaway">
+        <h3>Up to 66.7% less robot demonstration time</h3>
+        <p class="body-copy">With two hours of robot data, Hi-H2H raises mean real-world success from <strong>50% to 84%</strong> for GR00T N1.7 and from <strong>34% to 76%</strong> for FasterWAM. Matching these rates with robot data alone takes six hours of demonstrations for GR00T and four for FasterWAM.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="#top" class="wordmark" aria-label="Humanoid Intelligence home">Humanoid Intelligence</a>
+  <a href="#top">Back to top <svg class="up"><use href="#next"/></svg></a>
+</footer>
+<dialog id="figure-viewer" aria-label="Hi-H2H framework">
+  <div id="figure-stage"></div>
+  <button class="circle" aria-label="Close figure" id="close-figure" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+</dialog>
+</body>
+</html>
