@@ -558,3 +558,31 @@ choices('#error-mode',index=>{
     bar.querySelector('b').textContent = value.toFixed(2) + '%';
   });
 });
+
+// The visible entry is also the source for the clipboard, including its line breaks.
+const copyBibtex = $('#copy-bibtex');
+if (copyBibtex) {
+  const entry = $('#bibtex');
+  const label = copyBibtex.querySelector('span');
+  const idleLabel = label.textContent;
+  let resetCopy;
+  copyBibtex.hidden = false;
+  copyBibtex.addEventListener('click', async () => {
+    clearTimeout(resetCopy);
+    try {
+      await navigator.clipboard.writeText(entry.textContent);
+      copyBibtex.toggleAttribute('data-copied', true);
+      label.textContent = 'Copied';
+    } catch {
+      // Local previews and browsers with clipboard restrictions can still copy the selection.
+      const selection = window.getSelection();
+      selection.selectAllChildren(entry);
+      copyBibtex.removeAttribute('data-copied');
+      label.textContent = 'Text selected';
+    }
+    resetCopy = setTimeout(() => {
+      label.textContent = idleLabel;
+      copyBibtex.removeAttribute('data-copied');
+    }, 2000);
+  });
+}

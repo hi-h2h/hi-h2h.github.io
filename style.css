@@ -94,7 +94,7 @@ h2{font-size:clamp(36px,3.2vw,54px);line-height:1.12;letter-spacing:-.055em;font
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin-bottom:clamp(22px,1.9vw,32px)
 }
-#demos-title{font-size:clamp(24px,2.22vw,36px);letter-spacing:-.044em;line-height:1.2}
+#demos-title,#citation-title{font-size:clamp(24px,2.22vw,36px);letter-spacing:-.044em;line-height:1.2}
 #demo-status{font-size:13px;letter-spacing:.06em;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 #demo-current{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #demo-count:not([hidden]){display:flex;align-items:center;gap:13px}
@@ -236,6 +236,49 @@ h4{font-size:21px;font-weight:520;letter-spacing:-.035em;margin-bottom:26px}
 .bar i{flex:1;height:16px;background:#f1f2f4;position:relative}
 .bar i:before{content:"";display:block;width:var(--n);height:100%;background:#b1b6bd;transition:width .5s}
 .bar.ours i:before{background:var(--blue)}
+#citation{border-top:1px solid var(--line);padding-block:clamp(34px,3.8vw,64px);scroll-margin-top:5vh}
+.citation-heading,.citation-heading a,#copy-bibtex:not([hidden]){
+  display:flex;align-items:center
+}
+.citation-heading{gap:clamp(18px,2vw,32px);margin-bottom:22px;font-size:14px}
+.citation-heading a{margin-left:auto;min-height:42px;color:var(--muted);font-weight:460}
+.citation-heading a:hover{color:var(--blue)}
+.citation-heading a svg{margin-left:5px;width:16px;height:16px}
+#copy-bibtex{
+  justify-content:center;gap:8px;font-weight:500;border:1px solid #c9cdd1;border-radius:24px;
+  height:42px;min-width:148px;padding-inline:17px;transition:color .2s,background-color .2s
+}
+#copy-bibtex:hover{background:var(--wash)}
+#copy-bibtex[data-copied]{color:var(--blue)}
+#copy-bibtex:not([data-copied]) svg>path,#copy-bibtex[data-copied] g{display:none}
+#citation pre{margin:0;background:var(--wash);border-radius:10px;padding:clamp(22px,2.4vw,38px)}
+#bibtex{
+  display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#30353b;
+  font:400 clamp(13px,1.04vw,15px)/1.72 ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  letter-spacing:0
+}
+#bibtex b{color:var(--blue);font-weight:inherit}
+/* Align soft wraps under the title and the first author's name without adding spaces to the copied entry. */
+#bibtex span{display:inline-block;vertical-align:top;width:100%;padding-left:9ch;text-indent:-9ch;text-wrap:balance}
+#bibtex span+span{padding-left:10ch;text-indent:-10ch}
+@media(max-width:680px){
+  .citation-heading{gap:15px;margin-bottom:16px;font-size:13px}
+  .citation-heading a span{display:none}
+  .citation-heading a svg{width:14px;height:14px;margin-left:2px}
+  #copy-bibtex{min-width:124px;gap:6px;padding-inline:12px}
+  #citation pre{padding:18px 15px}
+  #bibtex{font-size:12px;line-height:1.65;letter-spacing:-.02em}
+  #bibtex span,#bibtex span+span{padding-left:4ch;text-indent:-4ch}
+}
+@media(max-width:375px){
+  #citation pre{padding-inline:10px}
+  #bibtex{font-size:clamp(11px,3.42vw,12px);letter-spacing:-.04em}
+}
+@media(max-width:355px){
+  .citation-heading{gap:10px}
+  #citation-title{font-size:21px}
+  #copy-bibtex{min-width:116px;padding-inline:8px}
+}
 footer a:hover{color:var(--blue)}
 footer{justify-content:space-between;border-top:1px solid var(--line);padding-block:36px}footer a{gap:10px;font-size:14px}
 #figure-viewer{
